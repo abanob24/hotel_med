@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="مَدى: اكتشف إقامة على مزاجك في مصر. تجربة توضيحية للبحث والمقارنة والحجز، بدون دفع أو حجز فعلي.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#103f3b">
+  <title>مَدى — إقامة على مزاجك</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">انتقل إلى الفنادق</a>
+  <div class="demo-bar">مساحة للاستكشاف <span>•</span> موقع تجريبي — لا تُجرى حجوزات أو مدفوعات فعلية</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="مَدى، الصفحة الرئيسية"><img src="assets/mark.svg" width="36" height="36" alt=""><span>مَدى<small>للرحلات التي تبقى</small></span></a>
+      <nav aria-label="التنقل الرئيسي"><a class="nav-link active" href="#stays">اكتشف الإقامات</a><a class="nav-link" href="#destinations">وجهاتنا</a><a class="nav-link" href="#why-mada">لماذا مَدى؟</a></nav>
+      <button id="saved-toggle" class="saved-button" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> <span>المفضلة</span> <b id="saved-count">0</b></button>
+    </div>
+  </header>
+  <main id="home">
+    <noscript><p class="container">يرجى تفعيل JavaScript لاستخدام البحث وتفاصيل الفنادق وتجربة الحجز.</p></noscript>
+    <section class="hero container" aria-labelledby="hero-title">
+      <img class="hero-photo" src="assets/hero.jpg" fetchpriority="high" alt="مسبح هادئ أمام مبانٍ منخفضة ومظلات وكراسي استرخاء">
+      <div class="hero-shade"></div>
+      <div class="hero-copy"><p class="eyebrow">أيام أجمل، تبدأ من هنا</p><h1 id="hero-title">غيّر المكان.<br>جدّد الحكاية.</h1><p>من صباحات البحر إلى ليالي المدينة،<br>اكتشف إقامة تشبهك في كل تفاصيلها.</p><a href="#stays" class="hero-link">اكتشف إقامتك القادمة</a></div>
+      <div class="hero-note"><span aria-hidden="true">☀</span><div>قليل من البحر، كثير من الراحة<small>اكتشف هدوء الساحل المصري</small></div></div>
+    </section>
+    <section class="container search-wrap" aria-label="البحث عن إقامة">
+      <form id="search-form" class="search-panel" novalidate>
+        <div class="search-field destination-field"><label for="destination">إلى أين نذهب؟</label><select id="destination" name="destination"><option value="all">كل الوجهات في مصر</option value="hurghada">الغردقة</option><option value="cairo">القاهرة</option><option value="dahab">دهب</option><option value="aswan">أسوان</option><option value="alexandria">الإسكندرية</option><option value="siwa">سيوة</option></select></div>
+        <div class="search-field"><label for="checkin">الوصول</label><input id="checkin" name="checkin" type="date" required aria-describedby="search-error"></div>
+        <div class="search-field"><label for="checkout">المغادرة</label><input id="checkout" name="checkout" type="date" required aria-describedby="search-error"></div>
+        <div class="search-field"><label for="guests">الضيوف</label><select id="guests" name="guests"><option value="1">ضيف واحد</option><option value="2" selected>ضيفان</option><option value="3">3 ضيوف</option><option value="4">4 ضيوف</option></select></div>
+        <button class="btn btn-primary search-button" type="submit"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 6 6"></path></svg> ابحث عن إقامة</button>
+        <p id="search-error" class="field-error" role="alert"></p>
+      </form>
+      <div class="search-perks"><span>✓ أسعار توضيحية بالجنيه المصري</span><span>✓ مقارنة سهلة للتفاصيل</span><span>✓ بدون بطاقة ائتمان</span></div>
+    </section>
+    <section id="destinations" class="container destination-section" aria-labelledby="destinations-title">
+      <div class="section-heading"><div><p class="eyebrow">لكل مزاج، وجهة</p><h2 id="destinations-title">تحب تصحى على إيه؟</h2></div><p>اختر المشهد، واترك الباقي للرحلة.</p></div>
+      <div class="destination-list" role="group" aria-label="وجهات مقترحة">
+        <button class="destination-chip selected" data-destination="all" aria-pressed="true"><span>✦</span> كل الوجهات</button>
+        <button class="destination-chip" data-destination="hurghada" aria-pressed="false"><img src="assets/hero.jpg" alt=""> بحر الغردقة</button>
+        <button class="destination-chip" data-destination="cairo" aria-pressed="false"><img src="assets/cairo.jpg" alt=""> حكايات القاهرة</button>
+        <button class="destination-chip" data-destination="dahab" aria-pressed="false"><img src="assets/dahab.jpg" alt=""> هدوء دهب</button>
+        <button class="destination-chip" data-destination="aswan" aria-pressed="false"><img src="assets/aswan.jpg" alt=""> سحر أسوان</button>
+        <button class="destination-chip" data-destination="siwa" aria-pressed="false"><img src="assets/siwa.jpg" alt=""> روح سيوة</button>
+      </div>
+    </section>
+    <section id="stays" class="container stays-section" aria-labelledby="stays-title">
+      <div class="section-heading stays-heading"><div><p class="eyebrow">إقامات لها طابع</p><h2 id="stays-title">مكانك المفضل، في انتظارك</h2><p id="result-count" role="status" aria-live="polite"></p></div><div class="sort-field"><label for="sort">ترتيب حسب</label><select id="sort"><option value="recommended">اختيارات مَدى</option><option value="price-asc">السعر: الأقل أولًا</option><option value="price-desc">السعر: الأعلى أولًا</option><option value="rating">الأعلى تقييمًا</option></select></div></div>
+      <div class="stays-layout">
+        <aside class="filters" aria-label="تصفية الفنادق"><div class="filter-heading"><h3>إقامة على مقاسك</h3><button id="reset-filters" class="text-button" type="button">مسح الكل</button></div>
+          <label class="filter-label" for="hotel-query">اسم الفندق أو وصفه</label><input id="hotel-query" type="search" maxlength="80" placeholder="ابحث عن تفصيلة تحبها…" class="form-control">
+          <div class="filter-group"><label class="filter-label" for="max-price">ميزانيتك لليلة</label><p><strong id="price-value">6,000</strong> ج.م كحد أقصى</p><input id="max-price" type="range" min="1000" max="6000" step="100" value="6000"><div class="range-labels"><span>1,000 ج.م</span><span>6,000 ج.م</span></div></div>
+          <fieldset class="filter-group"><legend>ما الذي يهمك؟</legend><label class="check-option"><input type="checkbox" name="amenity" value="pool"> مسبح</label><label class="check-option"><input type="checkbox" name="amenity" value="breakfast"> إفطار مشمول</label><label class="check-option"><input type="checkbox" name="amenity" value="beach"> شاطئ خاص</label><label class="check-option"><input type="checkbox" name="amenity" value="wifi"> واي فاي</label></fieldset>
+          <fieldset class="filter-group"><legend>تقييم الضيوف</legend><label class="check-option"><input id="high-rating" type="checkbox"> ممتاز: 9 أو أكثر</label><label class="check-option"><input id="free-cancel" type="checkbox"> إلغاء مجاني</label></fieldset>
+          <div class="filter-note"><span aria-hidden="true">✧</span><p>مساحة لتجربة الاختيار<small>الفنادق والتقييمات والأسعار توضيحية، والصور تعبّر عن طابع الإقامة.</small></p></div>
+        </aside>
+        <div id="results" tabindex="-1"><div id="hotel-grid" class="hotel-grid"></div><div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>لم نجد إقامة بهذه المواصفات</h3><p>جرّب وجهة أخرى أو وسّع ميزانيتك قليلًا.</p><button id="empty-reset" class="btn btn-primary">إعادة ضبط البحث</button></div></div>
+      </div>
+    </section>
+    <section id="why-mada" class="container why-section" aria-labelledby="why-title"><div class="why-intro"><p class="eyebrow">الرحلة تبدأ باختيار مريح</p><h2 id="why-title">تفاصيل أقل للحيرة.<br>مساحة أكبر للاستمتاع.</h2><p>جمعنا ما تحتاجه لاختيار إقامتك في تجربة بسيطة وواضحة من أول بحث.</p></div><div class="why-item"><span aria-hidden="true">⌕</span><h3>ابحث بطريقتك</h3><p>الوجهة والميزانية والمرافق التي تهمك، في مكان واحد.</p></div><div class="why-item"><span aria-hidden="true">♡</span><h3>خذ وقتك في الاختيار</h3><p>احفظ ما يعجبك وقارن الغرف وسياسات كل إقامة بهدوء.</p></div><div class="why-item"><span aria-hidden="true">✓</span><h3>الصورة كاملة أمامك</h3><p>تفاصيل السعر وعدد الليالي واضحة قبل تأكيد التجربة.</p></div></section>
+    <section class="container closing-note"><div><p class="eyebrow">أحيانًا، كل ما تحتاجه هو تغيير المشهد</p><h2>رحلتك القادمة تبدأ باختيار واحد.</h2></div><a class="btn btn-light" href="#stays">اعثر على إقامتك</a></section>
+  </main>
+  <footer class="container site-footer"><a class="brand" href="#home">مَدى<small>للرحلات التي تبقى</small></a><p>مشروع واجهة تجريبية. لا يوجد حجز فعلي أو تحصيل أموال.<br>الأسماء والآراء والأسعار بيانات تجريبية، وليست عروضًا من فنادق حقيقية.</p><a href="#why-mada">عن التجربة</a><span>صُنع بروح السفر · 2026</span></footer>
+  <dialog id="hotel-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">تعرّف على إقامتك</span><button class="icon-button close-dialog" type="button" aria-label="إغلاق تفاصيل الفندق">×</button></div><div id="hotel-detail"></div></dialog>
+  <dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-top"><span class="demo-pill">حجز تجريبي · بدون دفع</span><button class="icon-button close-dialog" type="button" aria-label="إغلاق تجربة الحجز">×</button></div><div id="booking-content"></div></dialog>
+  <div id="toast" class="toast-message" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+
